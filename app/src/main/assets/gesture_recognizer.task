@@ -1,0 +1,20 @@
+import com.google.mediapipe.framework.image.BitmapImageBuilder
+import com.google.mediapipe.framework.image.MPImage
+import com.google.mediapipe.tasks.core.BaseOptions
+import com.google.mediapipe.tasks.vision.core.RunningMode
+import com.google.mediapipe.tasks.vision.gesturerecognizer.GestureRecognizer
+
+val baseOptions = BaseOptions.builder()
+    .setModelAssetPath("gesture_recognizer.task")
+    .build()
+val options = GestureRecognizer.GestureRecognizerOptions.builder()
+    .setBaseOptions(baseOptions)
+    .setRunningMode(RunningMode.IMAGE)
+    .setNumHands(2)
+    .build()
+
+val gestureRecognizer = GestureRecognizer.createFromOptions(context, options)
+
+// Synchronous single-image call (no temporal tracking across calls)
+val mpImage = BitmapImageBuilder(bitmap).build()
+val result = gestureRecognizer.recognize(mpImage)
